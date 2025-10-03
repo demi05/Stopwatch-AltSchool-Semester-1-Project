@@ -6,6 +6,9 @@ const aboutBtn = document.getElementById("about");
 const stopwatchSection = document.getElementById("stopwatchSection");
 const aboutSection = document.getElementById("aboutSection");
 const backBtn = document.getElementById("backBtn");
+const lapBtn = document.getElementById("lapButton");
+const lapsList = document.getElementById("laps");
+const themeToggle = document.getElementById("themeToggle");
 
 let startTime;
 let timerInterval;
@@ -54,7 +57,16 @@ function resetStopwatch() {
   isRunning = false;
   elapsedTime = 0;
   toggleBtn.textContent = "START";
+  lapsList.innerHTML = "";
   updateDisplay();
+}
+
+function addLap() {
+  if (isRunning) {
+    const li = document.createElement("li");
+    li.textContent = formatTime(elapsedTime);
+    lapsList.appendChild(li);
+  }
 }
 
 aboutBtn.addEventListener("click", () => {
@@ -69,5 +81,10 @@ backBtn.addEventListener("click", () => {
 
 toggleBtn.addEventListener("click", toggleStopwatch);
 resetBtn.addEventListener("click", resetStopwatch);
+lapBtn.addEventListener("click", addLap);
+
+themeToggle.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+});
 
 updateDisplay();
