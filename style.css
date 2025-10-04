@@ -1,5 +1,6 @@
 body {
-  background-color: aqua;
+  background-color: #b12625;
+  color: white;
   font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
     "Lucida Sans", Arial, sans-serif;
   display: flex;
@@ -16,25 +17,41 @@ header {
 
 h2 {
   cursor: pointer;
+  margin-left: auto;
 }
 
 h2:hover {
-  border-bottom: 2px solid black;
+  border-bottom: 2px solid white;
   padding-bottom: 5px;
   transform: scale(1.1);
 }
 
-button {
-  padding: 10px 20px;
-  background-color: black;
-  color: white;
-  border-radius: 4px;
+h3 {
   cursor: pointer;
+  font-size: 32px;
+}
+
+.buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+button {
+  padding: 30px 40px;
+  background-color: #fbdb68;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 50%;
 }
 
 button:hover {
   background: transparent;
-  color: black;
+  border: 1px solid white;
+  color: white;
   transform: scale(1.1);
 }
 
@@ -73,4 +90,28 @@ body.dark {
 body.dark button {
   background-color: white;
   color: black;
+}
+
+@media (max-width: 600px) {
+  .buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  button {
+    width: 100%;
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 48px;
+  }
+
+  h3 {
+    font-size: 24px;
+  }
+
+  footer button {
+    width: 65%;
+  }
 }
